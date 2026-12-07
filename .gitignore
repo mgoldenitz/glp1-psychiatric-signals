@@ -10,3 +10,16 @@ glp1_data/
 *.local.twbx
 style-samples.md
 writing-style.md
+
+# Tool caches and editor folders
+.pytest_cache/
+.ruff_cache/
+.venv/
+.vscode/
+.codex/
+graphify-out/
+
+# Local databases and generated media
+*.db
+*.mp4
+*.gif
