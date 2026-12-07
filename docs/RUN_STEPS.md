@@ -4,7 +4,7 @@ The pipeline reads the Safety Signal Explorer downloads in `~/ssx_data/raw/faers
 
 1. Get the code: `cd ~ && git clone https://github.com/mgoldenitz/glp1-psychiatric-signals.git && cd glp1-psychiatric-signals`. Keep it in WSL, outside OneDrive, where SQLite builds fail.
 
-2. Run the tests (about 2 seconds): `~/brainenv/bin/python -m pytest -q tests`. Expect `14 passed`.
+2. Run the tests (about 2 seconds): `~/brainenv/bin/python -m pytest -q tests`. Expect `23 passed`.
 
 3. Run the pipeline: `mkdir -p ~/glp1_data && bash run_all.sh ~/brainenv/bin/python 2>&1 | tee ~/glp1_data/run_log.txt`. Most of the time goes to step 02, which loads every quarter into `~/glp1_data/glp1.sqlite`.
 
