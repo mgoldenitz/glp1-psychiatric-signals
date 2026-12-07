@@ -95,7 +95,7 @@ Disk space: the raw files are shared with Safety Signal Explorer. The 31 FAERS q
 
 ## Outputs
 
-`outputs/psych_signals.csv` is the main Tableau source (psychiatric terms and groups, both databases, all backgrounds and subsets); the workbook is `tableau/glp1_psych_signals.twbx`. `signals.csv` and `cv_signals.csv` hold every drug-reaction pair with at least 3 reports. Also `validation.csv`, `drugs.csv`, `term_groups.csv`, `reports_by_quarter.csv`, `reporters.csv`, `demographics.csv`, `outcomes.csv`, `cv_reports_by_year.csv`, `pt_soc.csv`, `data_summary.csv`, `search_vs_reports.csv`.
+`outputs/psych_signals.csv` is the main Tableau source (psychiatric terms and groups, both databases, all backgrounds and subsets); the workbook is `dashboard/glp1_psych_signals.twbx`. `signals.csv` and `cv_signals.csv` hold every drug-reaction pair with at least 3 reports. Also `validation.csv`, `drugs.csv`, `term_groups.csv`, `reports_by_quarter.csv`, `reporters.csv`, `demographics.csv`, `outcomes.csv`, `cv_reports_by_year.csv`, `pt_soc.csv`, `data_summary.csv`, `search_vs_reports.csv`.
 
 ## Limitations
 
