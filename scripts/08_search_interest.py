@@ -13,7 +13,7 @@ Input
 
 Output
     outputs/search_vs_reports.csv  one row per quarter
-    images/search_vs_reports.png   the chart for the README
+    docs/images/search_vs_reports.png   the chart for the README
 
 Run from the repo root:  python scripts/08_search_interest.py
 """
@@ -82,7 +82,7 @@ def main():
     reports = pd.read_csv(REPO / "outputs" / "reports_by_quarter.csv")
     table = build_table(trends, reports)
     table.to_csv(REPO / "outputs" / "search_vs_reports.csv", index=False)
-    plot(table, REPO / "images" / "search_vs_reports.png")
+    plot(table, REPO / "docs" / "images" / "search_vs_reports.png")
     print(table[table["quarter"].between("2022Q3", "2024Q2")].to_string(index=False))
 
 

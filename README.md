@@ -4,7 +4,7 @@ Status: first full run 3 November 2026. Findings below.
 
 Interactive dashboard: [GLP-1 Drugs and Psychiatric Adverse Event Reports on Tableau Public](https://public.tableau.com/app/profile/michael.goldenitz/viz/GLP-1DrugsandPsychiatricAdverseEventReports/GLP-1psychiatricsignals)
 
-![Tableau dashboard: reporting odds ratios before and after July 2023, and reports by quarter](images/dashboard.png)
+![Tableau dashboard: reporting odds ratios before and after July 2023, and reports by quarter](docs/images/dashboard.png)
 
 ## Question
 
@@ -48,7 +48,7 @@ All figures are reporting odds ratios (ROR) with 95% confidence intervals, from 
 
 **Search interest:** US Google searches for Ozempic and Wegovy (both semaglutide) rose through 2022 and peaked in 2023 Q2. In 2023 Q3 the quarterly average fell by 17% (107 to 89), while semaglutide suicidality reports rose 3.6 times (26 to 93). If more use alone had caused the rise, searches would also have risen. This agrees with stimulated reporting after the July 2023 news. Google Trends values are relative (100 is the busiest month for any term in the request) and show public attention, not prescriptions. The values were fetched once on 25 November 2026 and are in `data/google_trends_us.csv`.
 
-![Semaglutide US search interest and FAERS suicidality reports by quarter](images/search_vs_reports.png)
+![Semaglutide US search interest and FAERS suicidality reports by quarter](docs/images/search_vs_reports.png)
 
 **Ideation and acts:** Suicidal ideation carries the group signal (semaglutide against SGLT2 inhibitors, all years: 6.07, 4.96 to 7.42; 735 reports), while completed suicide does not (0.75, 0.53 to 1.06; 58 reports). Suicide attempt is borderline (1.24, 0.91 to 1.70; 93 reports). Against all of FAERS, semaglutide's group ROR is below 1 (0.91, 0.85 to 0.97). That background includes reports for antidepressants and other psychiatric drugs.
 
@@ -58,9 +58,9 @@ All figures are reporting odds ratios (ROR) with 95% confidence intervals, from 
  
 **Depression and anxiety:** Semaglutide-depression reports are raised against SGLT2 inhibitors even before July 2023 (2.53, 2.10 to 3.03), above the 1.1 to 1.2 range the negative controls give. Most GLP-1 reports come from consumers, while SGLT2 reports more often from physicians, so the analysis was repeated within each reporter type. The depression signal holds in both: 3.19 (2.74 to 3.72; 483 reports) in health-professional reports and 4.14 (3.48 to 4.92; 1,108 reports) in consumer reports. Reporter type does not explain it. Within health-professional reports the weight-management subgroup is higher (3.87, 3.24 to 4.62) than the type 2 diabetes subgroup (2.03, 1.69 to 2.43). The two report populations also differ by sex (60% of semaglutide reports are for women against 39% for SGLT2 inhibitors), which is not adjusted for. The depression signal survives the comparator and the reporter split; this design cannot separate a drug effect from differences between people treated for weight and people treated for diabetes.
 
-![Reporting odds ratio against SGLT2 inhibitors by reporter type](images/who_reported.png)
+![Reporting odds ratio against SGLT2 inhibitors by reporter type](docs/images/who_reported.png)
 
-![Reporting odds ratio by indication against SGLT2 inhibitors given for diabetes](images/by_indication.png)
+![Reporting odds ratio by indication against SGLT2 inhibitors given for diabetes](docs/images/by_indication.png)
 
 **Canada Vigilance:** Semaglutide's suicidality group is raised against all Canadian reports (2.87, 2.24 to 3.69; 64 reports), including before July 2023 (1.75, 1.01 to 3.03; 13 reports). Canada Vigilance has only 2,368 SGLT2 inhibitor reports and 13 of them fall in the suicidality group, so the SGLT2 comparison is too unstable to use for Canada.
 
@@ -68,15 +68,15 @@ These results support EMA (April 2024) and FDA (January 2026) in finding no evid
 
 ## Diagrams
 
-![Pipeline workflow](images/diagram-workflow.svg)
+![Pipeline workflow](docs/images/diagram-workflow.svg)
 
 run_all.sh: the FAERS lane and the Canada Vigilance lane join at 07_export.py.
 
-![glp1.sqlite schema](images/diagram-erd.svg)
+![glp1.sqlite schema](docs/images/diagram-erd.svg)
 
 The FAERS and Canada Vigilance tables and their keys.
 
-![Report funnel](images/diagram-funnel.svg)
+![Report funnel](docs/images/diagram-funnel.svg)
 
 13,324,077 report versions (run_log.txt) to 9,273 GLP-1 RA reports with a psychiatric term. The sum of outputs/data_summary.csv is 13,324,281. It is 204 more because 204 primaryids are in 2 quarterly files: data_summary.csv counts them in each file, but the demo table keeps 1 row per primaryid.
 
