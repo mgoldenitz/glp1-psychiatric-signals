@@ -18,3 +18,4 @@ else
   echo "No Canada Vigilance extract at $CV; skipping 06."
 fi
 "$PY" scripts/07_export.py
+"$PY" scripts/09_sunburn_terms.py
